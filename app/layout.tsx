@@ -1,15 +1,24 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import DashboardLayout from './components/DashboardLayout'
 import { ThemeProvider } from './components/ThemeProvider'
 
-// Optimize font loading
-const inter = Inter({ 
+// Type pairing: characterful display face, calm body face, mono for timing-style numbers
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
   display: 'swap',
-  preload: true,
-  variable: '--font-inter',
+  variable: '--font-display',
+})
+const body = Instrument_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-body',
+})
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
@@ -17,7 +26,7 @@ export const metadata: Metadata = {
   description: 'AI-powered racing analytics dashboard for F1 and motorsports with real-time insights, telemetry integration, and strategy validation',
   // Add performance metadata
   robots: 'index, follow',
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover',
+  viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
   themeColor: '#d32f2f',
   colorScheme: 'dark',
   // Mobile optimization
@@ -47,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,7 +70,7 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{
           __html: `
             /* Critical CSS for above-the-fold content */
-            body { font-family: var(--font-inter), system-ui, sans-serif; }
+            body { font-family: var(--font-body), system-ui, sans-serif; }
             .bg-racing-red { background-color: #d32f2f; }
             .text-racing-red { color: #d32f2f; }
             .bg-racing-blue { background-color: #1976d2; }
@@ -69,7 +78,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans antialiased bg-canvas text-ink">
         {/* Add loading indicator for better UX */}
         <div id="loading-indicator" className="fixed top-0 left-0 w-full h-1 bg-gray-800 z-50">
           <div className="h-full bg-racing-red animate-pulse" style={{width: '0%'}}></div>

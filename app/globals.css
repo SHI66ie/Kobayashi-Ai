@@ -6,12 +6,36 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
+
+  /* Paddock palette, light: warm paper */
+  --canvas: 247 243 238;
+  --panel: 255 253 250;
+  --panel-2: 240 234 226;
+  --line: 226 218 208;
+  --ink: 33 28 24;
+  --ink-muted: 110 100 90;
+  --ink-faint: 154 144 133;
+  --signal: 214 16 34;
+  --amber: 176 112 0;
+  --moss: 46 125 82;
 }
 
 .dark {
   --foreground-rgb: 255, 255, 255;
   --background-start-rgb: 0, 0, 0;
   --background-end-rgb: 0, 0, 0;
+
+  /* Paddock palette, dark: workshop at dusk */
+  --canvas: 20 17 15;
+  --panel: 28 24 21;
+  --panel-2: 36 31 27;
+  --line: 52 45 40;
+  --ink: 242 235 227;
+  --ink-muted: 168 158 147;
+  --ink-faint: 117 108 99;
+  --signal: 240 52 68;
+  --amber: 242 179 61;
+  --moss: 127 200 160;
 }
 
 /* Mobile-first responsive styles */
@@ -48,234 +72,258 @@
   }
 }
 
-/* Mobile-specific optimizations for F1 page */
-@layer utilities {
-  /* Custom scrollbar for mobile */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
-  }
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
 
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 2px;
-  }
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
 
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 2px;
-  }
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
 
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3);
-  }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
 
-  /* Mobile touch optimizations */
-  @media (max-width: 768px) {
-    /* Increase touch targets */
-    .touch-target {
-      min-height: 44px;
-      min-width: 44px;
-    }
-    
-    /* Better mobile spacing */
-    .mobile-spacing {
-      padding: 1rem;
-    }
-    
-    /* Mobile chart containers */
-    .mobile-chart {
-      height: 250px !important;
-    }
-    
-    /* Mobile table scrolling */
-    .mobile-table {
-      font-size: 0.75rem;
-    }
-    
-    .mobile-table th,
-    .mobile-table td {
-      padding: 0.5rem;
-    }
-    
-    /* Mobile grid adjustments */
-    .mobile-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    
-    /* Mobile card layouts */
-    .mobile-card {
-      padding: 1rem;
-    }
-    
-    /* Mobile text sizing */
-    .mobile-text-sm {
-      font-size: 0.875rem;
-    }
-    
-    .mobile-text-xs {
-      font-size: 0.75rem;
-    }
-    
-    /* Mobile button sizing */
-    .mobile-button {
-      padding: 0.75rem 1rem;
-      font-size: 0.875rem;
-    }
-    
-    /* Mobile navigation */
-    .mobile-nav {
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    
-    .mobile-nav button {
-      flex: 1;
-      min-width: 80px;
-    }
-  }
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
 
-  /* Ultra-small mobile optimization */
-  @media (max-width: 480px) {
-    .mobile-chart {
-      height: 200px !important;
-    }
-    
-    .mobile-table {
-      font-size: 0.625rem;
-    }
-    
-    .mobile-card {
-      padding: 0.75rem;
-    }
-    
-    .mobile-text-sm {
-      font-size: 0.8125rem;
-    }
-    
-    .mobile-text-xs {
-      font-size: 0.6875rem;
-    }
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
 
-  /* Mobile landscape optimization */
-  @media (max-width: 896px) and (orientation: landscape) {
-    .mobile-landscape {
-      max-height: 70vh;
-      overflow-y: auto;
-    }
-  }
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
 
-  /* Mobile performance optimizations */
-  @media (max-width: 768px) {
-    /* Reduce animations on mobile for better performance */
-    .mobile-no-animation {
-      animation: none !important;
-      transition: none !important;
-    }
-    
-    /* Optimize images for mobile */
-    .mobile-image {
-      width: 100%;
-      height: auto;
-    }
-    
-    /* Reduce shadow effects on mobile */
-    .mobile-shadow {
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
-    }
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Glassmorphism effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-panel {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Racing grid pattern */
+.racing-grid {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+.dark .racing-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Telemetry pulse animation */
+@keyframes telemetry-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
   }
 }
 
-/* Mobile-specific utilities */
-@layer utilities {
-  /* Mobile-safe tap targets */
-  .mobile-tap-target {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 8px;
+.telemetry-live {
+  animation: telemetry-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.12);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Formula 1 specific styles */
+.f1-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.f1-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d32f2f, #1976d2);
+}
+
+/* Custom chart tooltips */
+.recharts-default-tooltip {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Mobile responsive padding */
+@media (max-width: 640px) {
+  .mobile-p-0 {
+    padding: 0 !important;
   }
   
-  /* Mobile-safe text sizes */
-  .mobile-text-xs { font-size: 0.75rem; line-height: 1rem; }
-  .mobile-text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-  .mobile-text-base { font-size: 1rem; line-height: 1.5rem; }
-  
-  /* Mobile overflow handling */
-  .mobile-overflow-x-auto {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .mobile-p-2 {
+    padding: 0.5rem !important;
   }
   
-  /* Mobile grid layouts */
-  .mobile-grid-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-  .mobile-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  
-  /* Mobile flex layouts */
-  .mobile-flex-col { flex-direction: column; }
-  .mobile-flex-wrap { flex-wrap: wrap; }
-  
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  /* Performance optimizations */
-  .will-change-transform {
-    will-change: transform;
-  }
-  
-  .gpu-accelerated {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    perspective: 1000px;
-  }
-  
-  /* Smooth scrolling */
-  .scroll-smooth {
-    scroll-behavior: smooth;
-  }
-  
-  /* Reduce motion for accessibility */
-  @media (prefers-reduced-motion: reduce) {
-    .motion-safe {
-      animation: none !important;
-      transition: none !important;
-    }
+  .mobile-p-4 {
+    padding: 1rem !important;
   }
 }
 
-/* Racing theme colors */
-.bg-racing-red {
-  background-color: #d32f2f;
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card-hover {
+    border-width: 2px;
+  }
+  
+  button {
+    border-width: 2px;
+  }
 }
 
-.bg-racing-blue {
-  background-color: #1976d2;
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.text-racing-red {
-  color: #d32f2f;
+/* Driver card gradients */
+.driver-card-verstappen {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
 }
 
-.text-racing-blue {
-  color: #1976d2;
+.driver-card-leclerc {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
 }
 
-/* Critical CSS optimizations */
-.critical-above-fold {
-  /* Ensure critical content renders immediately */
-  contain: layout style paint;
+.driver-card-norris {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
 }
 
-/* Image optimization */
-.optimized-image {
-  content-visibility: auto;
-  contain-intrinsic-size: 300px 200px;
+.driver-card-russell {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 23, 42, 0.1) 100%);
 }
 
-/* Loading states */
+.driver-card-alonso {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(234, 179, 8, 0.1) 100%);
+}
+
+.driver-card-hamilton {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+}
+
+/* Status indicator pulse */
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.status-live {
+  animation: status-pulse 2s infinite;
+}
+
+/* Speedometer gauge animation */
+@keyframes gauge-fill {
+  from {
+    stroke-dashoffset: 283;
+  }
+  to {
+    stroke-dashoffset: var(--target-offset);
+  }
+}
+
+.gauge-fill {
+  animation: gauge-fill 1.5s ease-out forwards;
+}
+
+/* Heatmap cell transition */
+.heatmap-cell {
+  transition: fill 0.3s ease, transform 0.15s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* Skeleton loading */
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   background-size: 200% 100%;
   animation: loading 1.5s infinite;
 }
@@ -300,4 +348,21 @@
   .no-print {
     display: none !important;
   }
+}
+
+
+/* Numbers that line up like a timing screen */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Opt out of the global 44px minimums for compact controls */
+.compact { min-height: 0; min-width: 0; }
+
+/* Gentle entrance, respects reduced motion */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 420ms cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
 }
